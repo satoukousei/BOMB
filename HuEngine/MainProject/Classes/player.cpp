@@ -9,16 +9,13 @@ using namespace HE;
 
 void Player::Load()
 {
-	sprite_ = Sprite("player.png");
-	RenderingPath->AddSprite(&sprite_, 0);
-	RenderingPath->AddSprite(&collision_sprite_, 1);
+	SpriteObject::Load("Player.png", -100);
+
 }
 
 void Player::Initialize()
 {
-	sprite_.params.siz = Math::Vector2(50.0f, 50.0f);
-
-	sprite_.params.pos = Math::Vector2(600.0f, 675.0f);
+SpriteObject::Initialize(Vector2(0.0f, 0.0f), Vector2(1280.0f, 720.0f));
 
 
 

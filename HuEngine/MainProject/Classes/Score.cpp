@@ -1,12 +1,12 @@
 //
-// PlayerData.cpp
+// Score.cpp
 //
 
-#include "PlayerData.h"
+#include "Score.h"
 
 using namespace HE;
 
-void PlayerData::Load()
+void Score::Load()
 {
 
 	score_headline_.params.style = Font::AddFontStyle("Fonts/CALIST.ttf");
@@ -20,7 +20,7 @@ void PlayerData::Load()
 ;
 }
 
-void PlayerData::Initialize()
+void Score::Initialize()
 {
 
 	score_ = 0;
@@ -41,7 +41,7 @@ void PlayerData::Initialize()
 
 }
 
-void PlayerData::SetScore(int score)
+void Score::SetScore(int score)
 {
 	score_ = score;
 	score_text_.SetText(std::to_string(score_));

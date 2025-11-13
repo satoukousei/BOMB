@@ -2,7 +2,7 @@
 
 #include "../HuEngine.h"
 
-class PlayerData {
+class Score {
 public:
 	void Load();
 	void Initialize();
