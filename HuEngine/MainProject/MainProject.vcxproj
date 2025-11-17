@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup Label="ProjectConfigurations">
     <ProjectConfiguration Include="Debug|x64">
@@ -107,10 +107,12 @@
   <ItemGroup>
     <ClInclude Include="Classes\BG.h" />
     <ClInclude Include="Classes\bomb.h" />
-    <ClInclude Include="Classes\bomb2.h" />
-    <ClInclude Include="Classes\bomb3.h" />
+    <ClInclude Include="Classes\ICollider.h" />
     <ClInclude Include="Classes\player.h" />
-    <ClInclude Include="Classes\PlayerData.h" />
+    <ClInclude Include="Classes\playerData.h" />
+    <ClInclude Include="Classes\playerInput.h" />
+    <ClInclude Include="Classes\playerMovement.h" />
+    <ClInclude Include="Classes\Score.h" />
     <ClInclude Include="Classes\SpriteObject.h" />
     <ClInclude Include="HEToolKit\cppcoro\cppcoro.h" />
     <ClInclude Include="HEToolKit\DirectXTK\Bezier.h" />
@@ -127,7 +129,7 @@
     <ClInclude Include="Resources\resource.h" />
     <ClInclude Include="SceneManagement.h" />
     <ClInclude Include="Scenes\DontDestroyOnLoad.h" />
-    <ClInclude Include="Scenes\Gameover.h" />
+    <ClInclude Include="Scenes\GameoverScene.h" />
     <ClInclude Include="Scenes\MainScene.h" />
     <ClInclude Include="Scenes\TitleScene.h" />
     <ClInclude Include="stdafx.h" />
@@ -136,10 +138,10 @@
   <ItemGroup>
     <ClCompile Include="Classes\BG.cpp" />
     <ClCompile Include="Classes\bomb.cpp" />
-    <ClCompile Include="Classes\bomb2.cpp" />
-    <ClCompile Include="Classes\bomb3.cpp" />
     <ClCompile Include="Classes\player.cpp" />
-    <ClCompile Include="Classes\PlayerData.cpp" />
+    <ClCompile Include="Classes\playerInput.cpp" />
+    <ClCompile Include="Classes\playerMovement.cpp" />
+    <ClCompile Include="Classes\Score.cpp" />
     <ClCompile Include="Classes\SpriteObject.cpp" />
     <ClCompile Include="HEToolKit\DirectXTK\Keyboard.cpp" />
     <ClCompile Include="HEToolKit\DirectXTK\Mouse.cpp" />
@@ -155,7 +157,7 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Use</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Use</PrecompiledHeader>
     </ClCompile>
-    <ClCompile Include="Scenes\Gameover.cpp" />
+    <ClCompile Include="Scenes\GameoverScene.cpp" />
     <ClCompile Include="Scenes\MainScene.cpp" />
     <ClCompile Include="Scenes\TitleScene.cpp" />
     <ClCompile Include="stdafx.cpp">
@@ -173,9 +175,6 @@
   </ItemGroup>
   <ItemGroup>
     <CopyFileToFolders Include="..\Engine\dxcompiler.dll">
-      <FileType>Document</FileType>
-    </CopyFileToFolders>
-    <CopyFileToFolders Include="..\Engine\dxil.dll">
       <FileType>Document</FileType>
     </CopyFileToFolders>
   </ItemGroup>

@@ -4,10 +4,8 @@
 #include <memory>
 
 enum class NextScene : int {
-	TitleScene,
-	GameoverScene,
 	MainScene,
-	StartScene = TitleScene
+	StartScene = MainScene
 };
 
 class SceneManagement : public HE::Application

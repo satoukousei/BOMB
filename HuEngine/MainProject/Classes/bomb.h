@@ -3,7 +3,6 @@
 
 #include "../HuEngine.h"
 
-
 class Bomb {
 public:
 

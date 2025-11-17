@@ -26,13 +26,7 @@ Math::Rectangle Bomb::GetCollision()
 
 void Bomb::Load()
 {
-
 	sprite_ = Sprite("bomb.png");
-	//RenderingPath->AddSprite(&sprite_, -50);
-
-
-	//RenderingPath->AddSprite(&collision_sprite_, 1);
-
 }
 void Bomb::AddScene()
 {

@@ -34,9 +34,6 @@
     <ClInclude Include="targetver.h">
       <Filter>Framework</Filter>
     </ClInclude>
-    <ClInclude Include="Scenes\MainScene.h">
-      <Filter>Scenes</Filter>
-    </ClInclude>
     <ClInclude Include="SceneManagement.h">
       <Filter>Scenes</Filter>
     </ClInclude>
@@ -91,22 +88,31 @@
     <ClInclude Include="Classes\player.h">
       <Filter>Scenes</Filter>
     </ClInclude>
-    <ClInclude Include="Classes\bomb2.h">
+    <ClInclude Include="Classes\SpriteObject.h">
       <Filter>Scenes</Filter>
     </ClInclude>
-    <ClInclude Include="Classes\bomb3.h">
+    <ClInclude Include="Classes\Score.h">
       <Filter>Scenes</Filter>
     </ClInclude>
-    <ClInclude Include="Scenes\Gameover.h">
+    <ClInclude Include="Classes\playerInput.h">
+      <Filter>Scenes</Filter>
+    </ClInclude>
+    <ClInclude Include="Classes\playerMovement.h">
+      <Filter>Scenes</Filter>
+    </ClInclude>
+    <ClInclude Include="Classes\playerData.h">
+      <Filter>Scenes</Filter>
+    </ClInclude>
+    <ClInclude Include="Classes\ICollider.h">
+      <Filter>Scenes</Filter>
+    </ClInclude>
+    <ClInclude Include="Scenes\MainScene.h">
       <Filter>Scenes</Filter>
     </ClInclude>
     <ClInclude Include="Scenes\TitleScene.h">
       <Filter>Scenes</Filter>
     </ClInclude>
-    <ClInclude Include="Classes\PlayerData.h">
-      <Filter>Scenes</Filter>
-    </ClInclude>
-    <ClInclude Include="Classes\SpriteObject.h">
+    <ClInclude Include="Scenes\GameoverScene.h">
       <Filter>Scenes</Filter>
     </ClInclude>
   </ItemGroup>
@@ -116,9 +122,6 @@
     </ClCompile>
     <ClCompile Include="main.cpp">
       <Filter>Framework</Filter>
-    </ClCompile>
-    <ClCompile Include="Scenes\MainScene.cpp">
-      <Filter>Scenes</Filter>
     </ClCompile>
     <ClCompile Include="SceneManagement.cpp">
       <Filter>Scenes</Filter>
@@ -150,30 +153,30 @@
     <ClCompile Include="Classes\player.cpp">
       <Filter>Scenes</Filter>
     </ClCompile>
-    <ClCompile Include="Classes\bomb2.cpp">
+    <ClCompile Include="Classes\SpriteObject.cpp">
       <Filter>Scenes</Filter>
     </ClCompile>
-    <ClCompile Include="Classes\bomb3.cpp">
+    <ClCompile Include="Classes\Score.cpp">
       <Filter>Scenes</Filter>
     </ClCompile>
-    <ClCompile Include="Scenes\Gameover.cpp">
+    <ClCompile Include="Classes\playerInput.cpp">
+      <Filter>Scenes</Filter>
+    </ClCompile>
+    <ClCompile Include="Classes\playerMovement.cpp">
+      <Filter>Scenes</Filter>
+    </ClCompile>
+    <ClCompile Include="Scenes\MainScene.cpp">
       <Filter>Scenes</Filter>
     </ClCompile>
     <ClCompile Include="Scenes\TitleScene.cpp">
       <Filter>Scenes</Filter>
     </ClCompile>
-    <ClCompile Include="Classes\PlayerData.cpp">
-      <Filter>Scenes</Filter>
-    </ClCompile>
-    <ClCompile Include="Classes\SpriteObject.cpp">
+    <ClCompile Include="Scenes\GameoverScene.cpp">
       <Filter>Scenes</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <CopyFileToFolders Include="..\Engine\dxcompiler.dll">
-      <Filter>DLL</Filter>
-    </CopyFileToFolders>
-    <CopyFileToFolders Include="..\Engine\dxil.dll">
       <Filter>DLL</Filter>
     </CopyFileToFolders>
   </ItemGroup>
