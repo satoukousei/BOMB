@@ -14,10 +14,6 @@ Vector2 PlayerInput::ReadInput()
 		direction += Vector2(1, 0);
 	if (InputSystem.Keyboard.isPressed.Left)
 		direction += Vector2(-1, 0);
-	if (InputSystem.Keyboard.isPressed.Down)
-		direction += Vector2(0, 1);
-	if (InputSystem.Keyboard.isPressed.Up)
-		direction += Vector2(0, -1);
 	direction.Normalize();
 	return direction;
 }

@@ -27,6 +27,9 @@ void MainScene::Load()
 {
 	m_bg.Load();
 	m_player.Load();
+	m_bomb.Load();
+	m_score.Load();
+
 
 
 	Scene::Load();
@@ -37,6 +40,8 @@ void MainScene::Initialize()
 {
 	m_bg.Initialize();
 	m_player.Initialize();
+	m_bomb.Initialize(HE::Math::Vector2(100.0f, 200.0f), 0.5f);
+	m_score.Initialize();
 
 
 
@@ -55,9 +60,13 @@ void MainScene::Update(float deltaTime)
 {
 	m_bg.Update();
 	m_player.Update();
+	m_bomb.Update();
 
 	Scene::Update(deltaTime);
 }
+
+
+
 
 
 

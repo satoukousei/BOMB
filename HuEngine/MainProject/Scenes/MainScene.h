@@ -4,6 +4,8 @@
 
 #include "../Classes/BG.h"
 #include "../Classes/Player.h"
+#include "../Classes/bomb.h"
+#include "../Classes/Score.h"
 
 
 class MainScene : public HE::Scene
@@ -23,6 +25,7 @@ public:
 private:
 	BG m_bg;
 	Player m_player;
-
+	Score m_score;
+	Bomb m_bomb;
 
 };
