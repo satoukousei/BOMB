@@ -7,7 +7,7 @@ public:
 	void Load();
 	void Initialize();
 	int GetScore() const { return score_; }
-	void SetScore(int score);
+	void Update();
 private:
 	int score_;
 

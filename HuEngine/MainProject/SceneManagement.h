@@ -5,7 +5,9 @@
 
 enum class NextScene : int {
 	MainScene,
-	StartScene = MainScene
+	TitleScene,
+	GameoverScene,
+	StartScene = TitleScene
 };
 
 class SceneManagement : public HE::Application

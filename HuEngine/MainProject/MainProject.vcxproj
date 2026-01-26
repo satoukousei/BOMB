@@ -107,6 +107,7 @@
   <ItemGroup>
     <ClInclude Include="Classes\BG.h" />
     <ClInclude Include="Classes\bomb.h" />
+    <ClInclude Include="Classes\CollisionDetection.h" />
     <ClInclude Include="Classes\ICollider.h" />
     <ClInclude Include="Classes\player.h" />
     <ClInclude Include="Classes\playerData.h" />
@@ -128,8 +129,8 @@
     <ClInclude Include="InputSystem.h" />
     <ClInclude Include="Resources\resource.h" />
     <ClInclude Include="SceneManagement.h" />
-    <ClInclude Include="Scenes\DontDestroyOnLoad.h" />
-    <ClInclude Include="Scenes\GameoverScene.h" />
+    <ClInclude Include="Scenes\DontDestroy.h" />
+    <ClInclude Include="Scenes\Gameover.h" />
     <ClInclude Include="Scenes\MainScene.h" />
     <ClInclude Include="Scenes\TitleScene.h" />
     <ClInclude Include="stdafx.h" />
@@ -138,6 +139,7 @@
   <ItemGroup>
     <ClCompile Include="Classes\BG.cpp" />
     <ClCompile Include="Classes\bomb.cpp" />
+    <ClCompile Include="Classes\CollisionDetection.cpp" />
     <ClCompile Include="Classes\player.cpp" />
     <ClCompile Include="Classes\playerInput.cpp" />
     <ClCompile Include="Classes\playerMovement.cpp" />
@@ -157,7 +159,7 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Use</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Use</PrecompiledHeader>
     </ClCompile>
-    <ClCompile Include="Scenes\GameoverScene.cpp" />
+    <ClCompile Include="Scenes\Gameover.cpp" />
     <ClCompile Include="Scenes\MainScene.cpp" />
     <ClCompile Include="Scenes\TitleScene.cpp" />
     <ClCompile Include="stdafx.cpp">

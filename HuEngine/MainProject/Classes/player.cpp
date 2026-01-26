@@ -9,7 +9,7 @@ using namespace HE;
 
 void Player::Load()
 {
-	SpriteObject::Load("Player.png", -100);
+	SpriteObject::Load("Player.png", 1);
 
 }
 

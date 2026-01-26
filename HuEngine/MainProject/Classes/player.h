@@ -6,7 +6,7 @@
 #include "playerData.h"
 #include "SpriteObject.h"
 #include "ICollider.h"
-class Player : SpriteObject {
+class Player : SpriteObject ,public ICollider {
 public:
 
 	void Load();

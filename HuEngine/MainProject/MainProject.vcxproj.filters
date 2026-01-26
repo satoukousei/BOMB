@@ -43,9 +43,6 @@
     <ClInclude Include="HuEngine.h">
       <Filter>Framework</Filter>
     </ClInclude>
-    <ClInclude Include="Scenes\DontDestroyOnLoad.h">
-      <Filter>Scenes</Filter>
-    </ClInclude>
     <ClInclude Include="InputSystem.h">
       <Filter>Framework</Filter>
     </ClInclude>
@@ -112,7 +109,13 @@
     <ClInclude Include="Scenes\TitleScene.h">
       <Filter>Scenes</Filter>
     </ClInclude>
-    <ClInclude Include="Scenes\GameoverScene.h">
+    <ClInclude Include="Scenes\Gameover.h">
+      <Filter>Scenes</Filter>
+    </ClInclude>
+    <ClInclude Include="Scenes\DontDestroy.h">
+      <Filter>Scenes</Filter>
+    </ClInclude>
+    <ClInclude Include="Classes\CollisionDetection.h">
       <Filter>Scenes</Filter>
     </ClInclude>
   </ItemGroup>
@@ -171,7 +174,10 @@
     <ClCompile Include="Scenes\TitleScene.cpp">
       <Filter>Scenes</Filter>
     </ClCompile>
-    <ClCompile Include="Scenes\GameoverScene.cpp">
+    <ClCompile Include="Scenes\Gameover.cpp">
+      <Filter>Scenes</Filter>
+    </ClCompile>
+    <ClCompile Include="Classes\CollisionDetection.cpp">
       <Filter>Scenes</Filter>
     </ClCompile>
   </ItemGroup>

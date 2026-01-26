@@ -28,4 +28,6 @@ private:
 	Score m_score;
 	Bomb m_bomb;
 
+	int drop_ = 0;
+
 };

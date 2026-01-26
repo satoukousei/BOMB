@@ -1,80 +1,121 @@
-//
+﻿//
 // bomb.cpp
 //
 
 #include "bomb.h"
 
 using namespace HE;
+using namespace HE::Math;
 
-Math::Rectangle Bomb::GetCollision()
+Bomb::Bomb()
+	: spawn_timer_(0.0f), spawn_interval_(0.1f)
 {
-	Math::Rectangle collision;
-	collision.x = (long)sprite_.params.pos.x;
-	collision.y = (long)sprite_.params.pos.y;
-	collision.width = (long)sprite_.params.siz.x;
-	collision.height = (long)sprite_.params.siz.y;
 
-	collision_sprite_.params.pos.x = (float)collision.x;
-	collision_sprite_.params.pos.y = (float)collision.y;
-	collision_sprite_.params.siz.x = (float)collision.width;
-	collision_sprite_.params.siz.y = (float)collision.height;
-
-
-
-	return collision;
 }
+
+
 
 void Bomb::Load()
 {
-	sprite_ = Sprite("bomb.png");
+	bombs_.clear();
+	bombs_.reserve(MAX_BOMBS);
+	active_.assign(MAX_BOMBS, false);
+	drop_speed_.assign(MAX_BOMBS, 0.0f);
+
+	for (size_t i = 0; i < MAX_BOMBS; ++i) {
+		bombs_.emplace_back(Sprite("bomb.png"));
+		bombs_[i].params.siz = Vector2(40.0f, 40.0f);
+		bombs_[i].params.pos = Vector2(-1000.0f, -1000.0f);
+		if (RenderingPath) RenderingPath->AddSprite(&bombs_[i], 1);
+	}
 }
-void Bomb::AddScene()
+
+void Bomb::Initialize()
 {
-	RenderingPath->AddSprite(&sprite_, -50);
-}
-
-void Bomb::Initialize(Math::Vector2 initial, float drop_speed)
-{
-
-	sprite_.params.siz = Math::Vector2(50.0f, 50.0f);
-	sprite_.params.pos = initial;
-	sprite_.params.enableDrawRect(Rectf(
-		0, 0, sprite_.params.siz.x, sprite_.params.siz.y
-	));
-
-	SetInitialPosition();
-
-	collision_sprite_.params.color = Color(0, 255, 0);
-	collision_sprite_.params.opacity = 0.0f;
-
-	drop_speed_ = drop_speed;
+	spawn_timer_ = 0.0f;
+	spawn_interval_ = Random::GetRandom(0.05f, 0.25f);
 }
 
 void Bomb::Update()
 {
-	sprite_.params.pos.y += (100.0f + drop_speed_) * Time.deltaTime;
+	spawn_timer_ += Time.deltaTime;
 
+	if (spawn_timer_ >= spawn_interval_) {
+		int spawn_count = Random::GetRandom(1, 6); 
+
+		for (int s = 0; s < spawn_count; ++s) {
+			for (size_t i = 0; i < bombs_.size(); ++i) {
+				if (!active_[i]) {
+					SetInitialPosition(i);
+					active_[i] = true;
+					break;
+				}
+			}
+		}
+
+		spawn_interval_ = Random::GetRandom(0.03f, 0.25f);
+		spawn_timer_ = 0.0f;
+	}
+
+	for (size_t i = 0; i < bombs_.size(); ++i) {
+		if (!active_[i]) continue;
+
+		// 落下移動
+		bombs_[i].params.pos.y += (150.0f + drop_speed_[i]) * Time.deltaTime;
+
+
+		float sway = sinf((float)Time.deltaTime + (float)i) * 25.0f;
+		bombs_[i].params.pos.x += sway * Time.deltaTime;
+
+
+		if (RenderingPath && bombs_[i].params.pos.y > RenderingPath->GetLogicalHeight() + 100.0f) {
+			active_[i] = false;
+			bombs_[i].params.pos = Vector2(-1000.0f, -1000.0f);
+		}
+	}
 }
 
 void Bomb::OnCollision()
 {
-
+	SceneManager.SetNextScene(NextScene::GameoverScene);
 }
 
-
-
-void Bomb::SetInitialPosition()
+void Bomb::SetInitialPosition(size_t index)
 {
-	const int osobaaning = Random::GetRandom(0, 2);
-	switch (osobaaning)
+	const int drop_side = Random::GetRandom(0, 2);
+	switch (drop_side)
 	{
 	case 0:
-		sprite_.params.pos.x = Random::GetRandom(0.0f, 615.0f - sprite_.params.siz.x);
+		bombs_[index].params.pos.x = Random::GetRandom(0.0f, 615.0f - bombs_[index].params.siz.x);
 		break;
 	case 1:
-		sprite_.params.pos.x = Random::GetRandom(615.0f, 1280.0f - sprite_.params.siz.x);
+		bombs_[index].params.pos.x = Random::GetRandom(615.0f, 1280.0f - bombs_[index].params.siz.x);
+		break;
+	default:
+		bombs_[index].params.pos.x = Random::GetRandom(0.0f, RenderingPath ? (float)RenderingPath->GetLogicalWidth() - bombs_[index].params.siz.x : 640.0f);
 		break;
 	}
-	sprite_.params.pos.y = Random::GetRandom(-240.0f, -120.0f);
-	drop_speed_ = Random::GetRandom(0.0f, 500.0f);
+
+	bombs_[index].params.pos.y = Random::GetRandom(-300.0f, -50.0f);
+
+	drop_speed_[index] = Random::GetRandom(0.0f, 900.0f);
 }
+
+std::vector<HE::Math::Rectangle> Bomb::GetCollisions() const
+{
+	std::vector<HE::Math::Rectangle> collisions;
+
+	for (size_t i = 0; i < bombs_.size(); ++i) {
+		if (!active_[i]) continue;
+
+		HE::Math::Rectangle rect;
+		rect.x = (long)bombs_[i].params.pos.x;
+		rect.y = (long)bombs_[i].params.pos.y;
+		rect.width = (long)bombs_[i].params.siz.x;
+		rect.height = (long)bombs_[i].params.siz.y;
+
+		collisions.push_back(rect);
+	}
+	return collisions;
+}
+
